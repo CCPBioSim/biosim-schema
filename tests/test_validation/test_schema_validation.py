@@ -2,6 +2,7 @@ import copy
 import json
 from pathlib import Path
 
+import pytest
 import yaml
 from linkml.validator import validate
 
@@ -49,3 +50,31 @@ def test_invalid_instance_fails(monkeypatch):
     assert report.results
     assert report2.results
     assert report3.results
+
+
+@pytest.mark.parametrize(
+    ("quantity", "unit"),
+    [("MatrixPressureQuantity", "bar"), ("MatrixCompressibilityQuantity", "1/bar")],
+)
+@pytest.mark.parametrize(
+    ("value", "valid"),
+    [
+        ([[1, 2, 3], [4, 5, 6], [7, 8, 9]], True),
+        ([[1, 2], [3, 4]], False),
+        ([[1, 2, 3], [4, 5, 6]], False),
+        ([[1, 2, 3]] * 4, False),
+        ([[1, 2, 3, 4]] * 3, False),
+        ([[1, 2, 3], [4, 5], [7, 8, 9]], False),
+        ([1, 2, 3], False),
+        ([], False),
+    ],
+)
+def test_matrix_dimensions(monkeypatch, quantity, unit, value, valid):
+    schema, _, _ = _paths()
+    monkeypatch.chdir(schema.parent)
+
+    report = validate(
+        {"vector_value": value, "value_unit": unit}, str(schema), quantity
+    )
+
+    assert bool(report.results) is not valid

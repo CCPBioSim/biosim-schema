@@ -10,7 +10,7 @@ import importlib.metadata
 
 project = "biosim-schema"
 copyright = "2026, CCPBioSim"
-release = importlib.metadata.version("biosim-schema")
+release = '1.2.1'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration

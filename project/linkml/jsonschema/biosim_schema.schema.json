@@ -3416,5 +3416,5 @@
     },
     "title": "biosim-schema",
     "type": "object",
-    "version": "1.2.0"
+    "version": "1.2.1"
 }
